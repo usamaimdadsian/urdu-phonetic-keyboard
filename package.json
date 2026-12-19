@@ -29,7 +29,7 @@
   },
   "funding": {
     "type": "individual",
-    "url": "https://gumroad.com/usamaimdadsian"
+    "url": "https://usamaimd.gumroad.com/"
   },
   "type": "module",
   "main": "./dist/index.cjs",
