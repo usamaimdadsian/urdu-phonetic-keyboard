@@ -296,6 +296,16 @@ The same variables style the board, the floating widget and its menu.
 - The popup's ⌫ maps to `onDelete` — wire it to your editor's backspace
   (TipTap: `editor.commands.deleteSelection()` or a Range-based delete).
 
+## Support
+
+If this package saves you time, you can fuel more development with a
+donation on Gumroad:
+
+[![Support on Gumroad](https://img.shields.io/badge/Support-Gumroad-FF90E8?logo=gumroad&logoColor=white)](https://gumroad.com/usamaimdadsian)
+
+Every bit is appreciated — it keeps this package free, maintained and
+dependency-free.
+
 ## Repository
 
 Source code, issues and releases:
