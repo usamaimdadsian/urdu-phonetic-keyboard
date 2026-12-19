@@ -299,9 +299,9 @@ The same variables style the board, the floating widget and its menu.
 ## Support
 
 If this package saves you time, you can fuel more development with a
-donation on Gumroad:
+donation on Gumroad — pay whatever you want, $1 or more:
 
-[![Support on Gumroad](https://img.shields.io/badge/Support-Gumroad-FF90E8?logo=gumroad&logoColor=white)](https://usamaimd.gumroad.com/)
+[![Support on Gumroad](https://img.shields.io/badge/Support-Gumroad-FF90E8?logo=gumroad&logoColor=white)](https://usamaimdadsian.gumroad.com/l/fdiild)
 
 Every bit is appreciated — it keeps this package free, maintained and
 dependency-free.
