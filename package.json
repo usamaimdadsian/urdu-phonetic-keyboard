@@ -1,0 +1,76 @@
+{
+  "name": "@usamaimdadsian/phonetic-urdu-keyboard",
+  "version": "0.1.0",
+  "description": "Phonetic Urdu input for the web: type Latin letters and Urdu Unicode appears. Includes a floating on-screen Urdu keyboard popup, a word-based Roman→Urdu converter, and React hooks. Framework-agnostic core; works in inputs, textareas and contenteditable editors.",
+  "keywords": [
+    "urdu",
+    "phonetic",
+    "transliteration",
+    "keyboard",
+    "rtl",
+    "nafees",
+    "input",
+    "tiptap",
+    "urdu-keyboard",
+    "roman-urdu",
+    "urdu-typing",
+    "prosemirror",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "usamaimdadsian",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usamaimdadsian/urdu-phonetic-keyboard.git"
+  },
+  "homepage": "https://github.com/usamaimdadsian/urdu-phonetic-keyboard#readme",
+  "bugs": {
+    "url": "https://github.com/usamaimdadsian/urdu-phonetic-keyboard/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    },
+    "./keyboard.css": "./keyboard.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "keyboard.css",
+    "README.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

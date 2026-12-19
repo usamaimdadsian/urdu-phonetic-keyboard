@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>phonetic-urdu-keyboard demo</title>
+<link rel="stylesheet" href="./keyboard.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; font-family: system-ui, sans-serif; }
+  .card { width: 640px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px rgb(15 23 42 / 0.06); }
+  h1 { font-size: 20px; color: #0f172a; margin: 0 0 4px; }
+  p { color: #64748b; font-size: 13px; margin: 0 0 16px; }
+  textarea { width: 100%; height: 120px; box-sizing: border-box; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; font-size: 22px; direction: rtl; font-family: 'Nafees Web Naskh', 'Noto Nastaliq Urdu', serif; line-height: 2; resize: none; color: #0f172a; }
+  button.show { margin-top: 12px; border: 1px solid #e2e8f0; background: #f1f5f9; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Phonetic Urdu Keyboard</h1>
+  <p>Type Latin letters — Urdu appears. The board follows your caret.</p>
+  <textarea id="ta" placeholder="type here…"></textarea>
+  <button class="show" id="show">Show keyboard</button>
+</div>
+<script type="module">
+  import { attachUrduPhonetic, createUrduKeyboard, insertTextAtCaret, deleteBackwardAtCaret } from './dist/index.js'
+  const ta = document.getElementById('ta')
+  attachUrduPhonetic(ta)
+  let kb = null
+  document.getElementById('show').addEventListener('click', () => {
+    if (kb) return
+    kb = createUrduKeyboard({
+      anchor: ta,
+      onInsert: (ch) => insertTextAtCaret(ta, ch),
+      onDelete: () => deleteBackwardAtCaret(ta),
+      onClose: () => { kb = null },
+    })
+  })
+  window.__type = (s) => {
+    for (const ch of s) {
+      ta.focus()
+      ta.dispatchEvent(new KeyboardEvent('keydown', { key: ch, code: 'Key' + ch.toUpperCase(), bubbles: true, cancelable: true }))
+    }
+  }
+</script>
+</body>
+</html>

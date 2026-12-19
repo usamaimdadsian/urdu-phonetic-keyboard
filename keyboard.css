@@ -1,0 +1,428 @@
+/**
+ * phonetic-urdu-keyboard — floating keyboard popup styles.
+ *
+ * Self-contained: no Tailwind, no framework. Import once in your app:
+ *   import '@usamaimdadsian/phonetic-urdu-keyboard/keyboard.css'
+ *
+ * Theme it by overriding the custom properties on :root (or any ancestor):
+ *   --puk-bg, --puk-fg, --puk-border, --puk-key-bg, --puk-key-fg,
+ *   --puk-key-hover, --puk-accent, --puk-accent-fg, --puk-radius,
+ *   --puk-shadow, --puk-font-urdu
+ */
+
+/* Neutral, unstyled-by-default palette. Declared on :root so apps can
+   retheme by overriding these variables on :root too (same specificity, so
+   the app's later import wins) — see README "Theming". */
+:root {
+  --puk-bg: #ffffff;
+  --puk-fg: #1e293b;
+  --puk-border: #e2e8f0;
+  --puk-key-bg: #f1f5f9;
+  --puk-key-fg: #1e293b;
+  --puk-key-hover: #e2e8f0;
+  --puk-accent: #6366f1;
+  --puk-accent-fg: #ffffff;
+  --puk-radius: 12px;
+  --puk-shadow: 0 12px 32px rgb(15 23 42 / 0.16);
+  --puk-font-urdu: 'Nafees Web Naskh', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+}
+
+.puk-panel {
+  position: fixed;
+  z-index: 99999;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--puk-border);
+  border-radius: var(--puk-radius);
+  background: var(--puk-bg);
+  color: var(--puk-fg);
+  box-shadow: var(--puk-shadow);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.puk-panel *,
+.puk-panel *::before,
+.puk-panel *::after {
+  box-sizing: border-box;
+}
+
+/* ── Header ── */
+.puk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--puk-key-bg);
+  cursor: grab;
+  touch-action: none;
+}
+
+.puk-header:active {
+  cursor: grabbing;
+}
+
+.puk-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--puk-fg);
+  opacity: 0.75;
+}
+
+.puk-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.puk-lang,
+.puk-close {
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--puk-fg);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 8px;
+}
+
+.puk-lang {
+  background: color-mix(in srgb, var(--puk-fg) 10%, transparent);
+}
+
+.puk-lang:hover {
+  background: var(--puk-key-hover);
+}
+
+.puk-close {
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.puk-close:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--puk-fg) 10%, transparent);
+}
+
+/* ── Board ── */
+.puk-board {
+  font-family: var(--puk-font-urdu);
+}
+
+.puk-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.puk-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.puk-key {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  width: 27px;
+  border: none;
+  border-radius: 8px;
+  background: var(--puk-key-bg);
+  color: var(--puk-key-fg);
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.puk-key:hover {
+  background: var(--puk-key-hover);
+}
+
+.puk-key:active {
+  filter: brightness(0.94);
+}
+
+/* Pressed flash — applied briefly on click and on physical keypress.
+   Double-class selector so it wins over .puk-key-lit regardless of order. */
+.puk-key.puk-key-pressed {
+  background: var(--puk-accent);
+  color: var(--puk-accent-fg);
+  transform: scale(0.92);
+  transition: none;
+}
+
+.puk-key.puk-key-pressed .puk-key-sub {
+  color: color-mix(in srgb, var(--puk-accent-fg) 70%, transparent);
+}
+
+.puk-key-small {
+  height: 24px;
+  width: 22px;
+  font-size: 12px;
+}
+
+.puk-key-lit {
+  background: color-mix(in srgb, var(--puk-fg) 12%, var(--puk-key-bg));
+}
+
+.puk-key-sub {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-family: system-ui, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--puk-fg) 45%, transparent);
+  pointer-events: none;
+}
+
+.puk-key-small .puk-key-sub {
+  right: 1px;
+  bottom: 0;
+  font-size: 7px;
+}
+
+/* ── Bottom row: shift / space / backspace ── */
+.puk-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.puk-shift,
+.puk-space,
+.puk-backspace {
+  height: 28px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.puk-shift {
+  width: 40px;
+  background: color-mix(in srgb, var(--puk-fg) 10%, var(--puk-key-bg));
+}
+
+.puk-shift-on {
+  background: var(--puk-accent);
+  color: var(--puk-accent-fg);
+}
+
+.puk-space {
+  width: 128px;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.puk-backspace {
+  width: 48px;
+  background: color-mix(in srgb, var(--puk-fg) 10%, var(--puk-key-bg));
+}
+
+/* ── Hint ── */
+.puk-hint {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--puk-fg) 55%, transparent);
+}
+
+/* ── Settings control (the enable/disable button + popover) ── */
+.puk-control {
+  position: relative;
+  display: inline-flex;
+}
+
+.puk-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.puk-control-btn:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.puk-control-glyph {
+  font-family: var(--puk-font-urdu);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.puk-control-caret {
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+.puk-menu {
+  position: absolute;
+  z-index: 100000;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--puk-border);
+  border-radius: 12px;
+  background: var(--puk-bg);
+  color: var(--puk-fg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Flipped above the button (control pinned near the viewport bottom). */
+.puk-menu-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+/* Right-aligned menu (widget near the right viewport edge). */
+.puk-menu-right {
+  left: auto;
+  right: 0;
+}
+
+/* ── Floating widget (draggable ا button) ── */
+.puk-widget {
+  position: fixed;
+  z-index: 99998;
+}
+
+.puk-widget-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--puk-border);
+  border-radius: 999px;
+  background: var(--puk-bg);
+  color: var(--puk-fg);
+  box-shadow: var(--puk-shadow);
+  cursor: grab;
+  touch-action: none;
+  line-height: 1;
+  padding: 0;
+}
+
+.puk-widget-btn:active {
+  cursor: grabbing;
+}
+
+.puk-widget-btn:hover {
+  border-color: var(--puk-accent);
+}
+
+.puk-menu-title {
+  margin: 2px 6px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+
+.puk-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.puk-menu-row:hover {
+  background: color-mix(in srgb, var(--puk-fg) 6%, transparent);
+}
+
+.puk-menu-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.puk-menu-hint {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.55;
+}
+
+.puk-switch {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--puk-fg) 25%, transparent);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.puk-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.puk-switch:checked {
+  background: var(--puk-accent);
+}
+
+.puk-switch:checked::after {
+  transform: translateX(14px);
+}
+
+.puk-menu-action {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--puk-key-bg);
+  color: var(--puk-fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.puk-menu-action:hover:not(:disabled) {
+  background: var(--puk-key-hover);
+}
+
+.puk-menu-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
